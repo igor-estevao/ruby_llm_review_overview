@@ -1,0 +1,20 @@
+english:
+  product: one
+  language: english
+  generation_mode: summarized_from_reviews
+  body: Good commuter backpack with some organization complaints.
+  input_digest: digest-english
+  model: llama3.2
+  provider: ollama
+  metadata: {}
+
+portuguese:
+  product: one
+  base_summary: english
+  language: portuguese
+  generation_mode: translated_from_summary
+  body: Boa mochila para deslocamentos, com algumas reclamações sobre organização.
+  input_digest: digest-portuguese
+  model: llama3.2
+  provider: ollama
+  metadata: {}

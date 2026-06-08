@@ -1,0 +1,9 @@
+one:
+  reviewable: one
+  reviewable_type: Product
+  body: Comfortable and sturdy.
+
+two:
+  reviewable: two
+  reviewable_type: Product
+  body: Bright, but the touch controls are too sensitive.

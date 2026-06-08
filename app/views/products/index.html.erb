@@ -1,0 +1,21 @@
+<div class="mb-6">
+  <h1 class="text-3xl font-semibold text-stone-950">Products</h1>
+  <p class="mt-2 text-stone-600">Open a product, add reviews, and ask the local model to generate multilingual review summaries.</p>
+</div>
+
+<div class="grid gap-4 md:grid-cols-3">
+  <% @products.each do |product| %>
+    <article class="rounded-lg border border-stone-200 bg-white p-4 shadow-sm">
+      <h2 class="text-xl font-semibold text-stone-950"><%= product.name %></h2>
+      <p class="mt-1 text-sm text-stone-500"><%= pluralize(product.reviews.size, "review") %></p>
+
+      <% if (summary = product.review_summaries.find { |item| item.language == "english" }) %>
+        <p class="mt-4 text-sm leading-6 text-stone-700"><%= truncate(summary.body, length: 180) %></p>
+      <% else %>
+        <p class="mt-4 text-sm text-stone-500">No generated summary yet.</p>
+      <% end %>
+
+      <%= link_to "Open", product, class: "mt-5 inline-flex rounded-md border border-emerald-700 px-3 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50" %>
+    </article>
+  <% end %>
+</div>

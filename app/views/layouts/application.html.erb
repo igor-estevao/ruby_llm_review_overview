@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Rails LLM Review Reader</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+  </head>
+
+  <body class="min-h-screen bg-stone-50 text-stone-900 antialiased">
+    <header class="border-b border-stone-200 bg-white">
+      <div class="mx-auto flex min-h-16 w-[min(1080px,calc(100vw-32px))] items-center justify-between">
+        <strong>
+          <%= link_to "Rails LLM Review Reader", root_path, class: "text-stone-950 no-underline" %>
+        </strong>
+        <span class="text-sm text-stone-500">Ollama + RubyLLM</span>
+      </div>
+    </header>
+
+    <main class="mx-auto w-[min(1080px,calc(100vw-32px))] py-7">
+      <% if notice.present? %>
+        <div class="mb-4 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-emerald-950"><%= notice %></div>
+      <% end %>
+
+      <% if alert.present? %>
+        <div class="mb-4 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-red-950"><%= alert %></div>
+      <% end %>
+
+      <%= yield %>
+    </main>
+  </body>
+</html>
