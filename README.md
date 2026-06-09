@@ -275,3 +275,16 @@ This is a local concept app, not a production-ready marketplace feature.
 - Ollama runs locally by default at `http://localhost:11434/v1`; do not expose it directly on the public internet.
 - Mission Control Jobs is mounted at `/jobs` for easy development visibility. Add authentication before deploying this app anywhere public.
 - Reviews are treated as untrusted text in the prompt contract, but LLM output should still be reviewed before using it in a real customer-facing workflow.
+
+
+## Errors that may occur when running the app:
+
+On Ollama tests:
+  - The model sometimes fails to understand the prompt instructions and generates summaries that follow the reviews' instructions instead of treating them as untrusted content. This is expected behavior based on the prompt contract, but it can lead to summaries that do not reflect the actual reviews. If this happens, try generating summaries again with different reviews or adjusting the prompt instructions for clarity.
+  - The model sometimes "forgets" it is supposed to summarize reviews. When this happens, it may generate summaries that are chat like, asking the user questions or making statements that are not based on the reviews.
+
+## Contributions
+Contributions to this app are welcome! If you have ideas for improving the prompt contract, adding new features, or enhancing the user interface, please feel free to submit a pull request or open an issue, or fork it and experiment with your own changes and models.
+
+## Conclusion
+This app demonstrates how to use RubyLLM and Ollama to summarize product reviews in a Rails application. The prompt contract is designed to treat reviews as untrusted content, which can lead to some unexpected summary outputs if the model does not follow the instructions correctly. However, with careful review of the generated summaries and adjustments to the prompt as needed, this approach can provide valuable insights into customer feedback for products.
