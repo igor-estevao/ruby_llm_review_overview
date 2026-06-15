@@ -45,7 +45,7 @@ group :development, :test do
   gem "rubocop-rails-omakase", require: false
 end
 
-gem "ruby_llm", "~> 1.15"
+gem "ruby_llm", "~> 1.16"
 gem "mission_control-jobs", "~> 1.1"
 gem "solid_cable", "~> 4.0"
 
