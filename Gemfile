@@ -51,4 +51,4 @@ gem "solid_cable", "~> 4.0"
 
 gem "propshaft", "~> 1.3"
 
-gem "tailwindcss-rails", "~> 4.4"
+gem "tailwindcss-rails", "~> 4.6"
